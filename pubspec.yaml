@@ -1,0 +1,101 @@
+name: AUC.RAK
+description: "AUC.RAK"
+
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.2+8
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.6
+  cloud_firestore: ^5.6.12
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  intl:
+  shimmer:
+  carousel_slider:
+  cached_network_image:
+  font_awesome_flutter:
+  flutter_spinkit:
+  card_swiper:
+  http:
+  open_filex:
+  path_provider:
+  appinio_swiper:
+  flutter_svg:
+  pinput:
+  fluttertoast:
+  google_maps_flutter:
+  shared_preferences:
+  timeago:
+  webview_flutter:
+  awesome_dialog:
+  flutter_cached_pdfview:
+  lottie:
+  easy_localization:
+  firebase_database: ^11.3.10
+  url_launcher: ^6.3.1
+  panorama_viewer: ^2.0.2
+  readmore: ^3.0.0
+  smooth_page_indicator:
+  persistent_bottom_nav_bar:
+  dio:
+  animated_bottom_navigation_bar:
+  google_fonts:
+  dartz:
+  flutter_bloc:
+  share_plus:
+  dotted_border: ^2.0.0+3
+  firebase_messaging: ^15.2.10
+  flutter_screenutil:
+  country_code_picker:
+  intl_phone_field:
+  image_picker: ^1.1.2
+  path: ^1.9.0
+  country_codes:
+  countries_world_map:
+  country_picker:
+  translator:
+  string_similarity:
+  flutter_switch: ^0.3.2
+  ntp: ^2.0.0
+  app_links: ^6.4.0
+  pretty_dio_logger: ^1.3.1
+  video_player: ^2.10.0
+  chewie: ^1.12.1
+  flutter_html: ^3.0.0
+#  uni_links3: ^0.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/fonts/
+    - assets/svg/
+    - assets/translations/
+
+  fonts:
+    - family: NotoKufiArabic
+      fonts:
+        - asset: assets/fonts/NotoKufiArabic-Black.ttf
+        - asset: assets/fonts/NotoKufiArabic-Bold.ttf
+        - asset: assets/fonts/NotoKufiArabic-ExtraBold.ttf
+        - asset: assets/fonts/NotoKufiArabic-ExtraLight.ttf
+        - asset: assets/fonts/NotoKufiArabic-Light.ttf
+        - asset: assets/fonts/NotoKufiArabic-Medium.ttf
+        - asset: assets/fonts/NotoKufiArabic-Regular.ttf
+        - asset: assets/fonts/NotoKufiArabic-SemiBold.ttf
+        - asset: assets/fonts/NotoKufiArabic-Thin.ttf
+        - asset: assets/fonts/NotoKufiArabic-VariableFont_wght.ttf

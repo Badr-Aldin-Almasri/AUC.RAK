@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "746656055325",
+    "firebase_url": "https://auc-rak-default-rtdb.firebaseio.com",
+    "project_id": "auc-rak",
+    "storage_bucket": "auc-rak.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:746656055325:android:73337bb79b8cc4d27206f4",
+        "android_client_info": {
+          "package_name": "com.AUCRAK.user"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBY5VEPEV-Rg_kO4qPMWxuInyPoFU4XoW4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:746656055325:android:2b611a40faba4e537206f4",
+        "android_client_info": {
+          "package_name": "com.AUCRAK.userapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBY5VEPEV-Rg_kO4qPMWxuInyPoFU4XoW4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:746656055325:android:5a9d720c77ebd8e67206f4",
+        "android_client_info": {
+          "package_name": "com.engaz.AUCRAK"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBY5VEPEV-Rg_kO4qPMWxuInyPoFU4XoW4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
