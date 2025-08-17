@@ -76,5 +76,3 @@ class _RemainingTimeState extends State<RemainingTime> {
     );
   }
 }
-
-

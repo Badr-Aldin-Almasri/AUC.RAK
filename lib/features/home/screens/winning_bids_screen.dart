@@ -57,8 +57,8 @@ class _WinningBidsScreenState extends State<WinningBidsScreen> {
       }
 
       for (int i = 0; i < (auctionList?.length ?? 0); i++) {
-        DateTime auctionEndTime = DateFormat("yyyy-MM-dd").parse(
-            auctionList?[i].auctionEndDate! ?? DateTime.now().toString());
+        DateTime auctionEndTime = (
+            auctionList?[i].auctionEndDate! ?? DateTime.now());
         Duration timeLeft = auctionEndTime.difference(DateTime.now());
 
         remainingTimes[i] = timeLeft; // Update instead of adding

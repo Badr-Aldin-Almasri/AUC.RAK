@@ -1,6 +1,7 @@
 import 'package:AUC.RAK/const/colors.dart';
 import 'package:AUC.RAK/const/image_manager.dart';
 import 'package:AUC.RAK/features/home/cubit/home_cubit.dart';
+import 'package:AUC.RAK/features/home/models/auction_in_home_model.dart';
 import 'package:AUC.RAK/widgets/spin_kit.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -10,11 +11,13 @@ import 'package:pinput/pinput.dart';
 
 class AcceptedPinDialog extends StatefulWidget {
   final String auctionID;
+  final AuctionData productModel;
   final String bidAmount;
   final String canBid;
   const AcceptedPinDialog({
     super.key,
     required this.auctionID,
+    required this.productModel,
     required this.bidAmount,
     required this.canBid,
   });
@@ -151,10 +154,11 @@ class _AcceptedPinDialogState extends State<AcceptedPinDialog> {
                                                   .validate()) {
                                                 await HomeCubit.of(context)
                                                     .checkAuctionCode(
-                                                        widget.auctionID,
-                                                        codeController.text,
-                                                        widget.bidAmount,
-                                                        context)
+                                                      widget.auctionID,
+                                                      codeController.text,
+                                                      widget.bidAmount,
+                                                      context,
+                                                      widget.productModel)
                                                     .then(
                                                   (value) async {
                                                     // Navigator.pop(context);

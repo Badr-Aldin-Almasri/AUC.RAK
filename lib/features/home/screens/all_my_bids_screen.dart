@@ -57,7 +57,7 @@ class _AllMyBidsScreenState extends State<AllMyBidsScreen> {
 
       for (int i = 0; i < auctionList.length; i++) {
         DateTime auctionEndTime =
-        DateFormat("yyyy-MM-dd").parse(auctionList[i].auctionEndDate!);
+        (auctionList[i].auctionEndDate!);
         Duration timeLeft = auctionEndTime.difference(DateTime.now());
 
         remainingTimes[i] = timeLeft; // Update instead of adding

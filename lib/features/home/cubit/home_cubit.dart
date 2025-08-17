@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:AUC.RAK/const/colors.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -245,7 +246,7 @@ class HomeCubit extends Cubit<HomeStates> {
     );
   }
 
-  Future checkAuctionCode(String auctionID, String code, String bidAmount, BuildContext context) async {
+  Future checkAuctionCode(String auctionID, String code, String bidAmount, BuildContext context, AuctionData productModel) async {
     emit(CheckAuctionCodeLoadingState());
     final res = await _homeRepository.checkAuctionCode(auctionID, code);
     res.fold(
@@ -269,6 +270,7 @@ class HomeCubit extends Cubit<HomeStates> {
         }
 
         await HomeCubit.of(context).placeBid(
+          productModel: productModel,
           productId: auctionID,
           bidderModel: BidderModel(
             userID: (SharedPreferenceHelper.loadUserData().usersID ?? 0).toString(),
@@ -582,7 +584,25 @@ class HomeCubit extends Cubit<HomeStates> {
     return highest;
   }
 
-  Future<void> placeBid({required String productId, required BidderModel bidderModel}) async {
+  Future<void> placeBid({required AuctionData productModel, required String productId, required BidderModel bidderModel}) async {
+    print("productModel ${productModel.auctionEndDate}");
+    print("productModel ${productModel.auctionEndDate}");
+    print("productModel ${productModel.auctionEndDate}");
+    if (productModel.auctionEndDate != null) {
+      DateTime auctionEndTime = productModel.auctionEndDate!;
+      DateTime now = DateTime.now();
+      print("auctionEndTime ${auctionEndTime}");
+      print("now ${now}");
+      if (now.difference(auctionEndTime).inMinutes < 10) {
+        print("auction will end on 10");
+        http.post(Uri.parse("https://codevance.org/AUCRAC/Users/ExtendAuctionEndTime.php"), body: {"AuctionID": productId}).then((value) {
+          print("value ${value.body}");
+          FirebaseDatabase.instance.ref('auctionTime').set(Random().nextInt(1000000000).toString());
+        });
+      } else {
+        print("auctionEndTime is before now");
+      }
+    }
     final DatabaseReference ref = FirebaseDatabase.instance.ref('bids/$productId');
 
     final snapshot = await ref.get();
